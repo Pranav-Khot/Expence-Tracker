@@ -116,20 +116,20 @@ const Sidebar = ({ user, onLogout, isCollapsed, setIsCollapsed }) => {
                             ? sidebarStyles.userProfileContainer.collapsed
                             : sidebarStyles.userProfileContainer.expanded,
                     )}>
-                        <div className='flex items-center'>
+                        <div className={sidebarStyles.userProfileRow}>
 
                             <div className={sidebarStyles.userInitials.base}> {initial}</div>
                             {!isCollapsed && (
                                 <Motion.div
-                                    className="ml-3 overflow-hidden"
+                                    className={sidebarStyles.userMeta}
                                     initial={{ opacity: 0, x: -10 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     exit={{ opacity: 0, x: -10 }}
                                 >
-                                    <h2 className='text-sm font-bold text-gray-800 truncate'>
+                                    <h2 className={sidebarStyles.userMetaName}>
                                         {username}
                                     </h2>
-                                    <p className='text-xs text-gray-500 truncate'>
+                                    <p className={sidebarStyles.userMetaEmail}>
                                         {email}
                                     </p>
 
@@ -138,7 +138,7 @@ const Sidebar = ({ user, onLogout, isCollapsed, setIsCollapsed }) => {
                         </div>
 
                     </div>
-                    <div className='flex-1 overflow-y-auto py-4 custom-scrollbar'>
+                    <div className={sidebarStyles.scrollArea}>
                         <ul className={sidebarStyles.menuList.base}>
                             {MENU_ITEMS.map(renderMenuItem)}
 
@@ -154,7 +154,7 @@ const Sidebar = ({ user, onLogout, isCollapsed, setIsCollapsed }) => {
                             sidebarStyles.footerLink.base,
                             isCollapsed && sidebarStyles.footerLink.collapsed
                         )} to="https://www.hexagondigitalservices.com/contact">
-                            <HelpCircle size={20} className='text-gray-500' />
+                            <HelpCircle size={20} className={sidebarStyles.footerIcon} />
                             {!isCollapsed && <span>Support</span>}
                         </Link>
 
@@ -162,7 +162,7 @@ const Sidebar = ({ user, onLogout, isCollapsed, setIsCollapsed }) => {
                             sidebarStyles.logoutButton.base,
                             isCollapsed && sidebarStyles.logoutButton.collapsed
                         )}>
-                            <LogOut size={20} className='text-gray-500' />
+                            <LogOut size={20} className={sidebarStyles.footerIcon} />
                             {!isCollapsed && <span>Logout</span>}
 
                         </button>
@@ -266,12 +266,12 @@ const Sidebar = ({ user, onLogout, isCollapsed, setIsCollapsed }) => {
                             transition={{ type: "spring", damping: 25, stiffness: 200 }}
                         >
                             {/* Header with Close Button on Top */}
-                            <div className="relative px-4 pt-4 pb-2 border-b border-gray-100">
+                            <div className={sidebarStyles.mobileHeaderShell}>
                                 <button 
                                     onClick={() => setMobileOpen(false)}
-                                    className="absolute top-4 right-4 p-3 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-all z-50"
+                                    className={sidebarStyles.mobileCloseFloating}
                                 >
-                                    <X size={28} />
+                                    <X size={28} className={sidebarStyles.mobileCloseIcon} />
                                 </button>
 
                                 {/* User Info - Below Close Button */}
@@ -279,11 +279,11 @@ const Sidebar = ({ user, onLogout, isCollapsed, setIsCollapsed }) => {
                                     <div className={sidebarStyles.userInitials.base}>
                                         {initial}
                                     </div>
-                                    <div>
-                                        <h2 className="text-lg font-bold text-gray-800">
+                                    <div className={sidebarStyles.mobileUserMeta}>
+                                        <h2 className={sidebarStyles.mobileUserName}>
                                             {username}
                                         </h2>
-                                        <p className="text-sm text-gray-500">
+                                        <p className={sidebarStyles.mobileUserEmail}>
                                             {email}
                                         </p>
                                     </div>
@@ -291,7 +291,7 @@ const Sidebar = ({ user, onLogout, isCollapsed, setIsCollapsed }) => {
                             </div>
 
                             {/* Menu Items */}
-                            <div className="flex-1 overflow-y-auto py-4 custom-scrollbar">
+                            <div className={sidebarStyles.scrollArea}>
                                 <ul className={sidebarStyles.menuList.base}>
                                     {MENU_ITEMS.map(renderMenuItem)}
                                 </ul>
@@ -306,7 +306,7 @@ const Sidebar = ({ user, onLogout, isCollapsed, setIsCollapsed }) => {
                                     sidebarStyles.footerLink.base,
                                     isCollapsed && sidebarStyles.footerLink.collapsed
                                 )} to="https://www.hexagondigitalservices.com/contact">
-                                    <HelpCircle size={20} className='text-gray-500'/>
+                                    <HelpCircle size={20} className={sidebarStyles.footerIcon}/>
                                     {!isCollapsed && <span>Support</span>}
                                 </Link>
 
@@ -314,7 +314,7 @@ const Sidebar = ({ user, onLogout, isCollapsed, setIsCollapsed }) => {
                                     sidebarStyles.logoutButton.base,
                                     isCollapsed && sidebarStyles.logoutButton.collapsed
                                 )}>
-                                    <LogOut size={20} className='text-gray-500'/>
+                                    <LogOut size={20} className={sidebarStyles.footerIcon}/>
                                     {!isCollapsed && <span>Logout</span>}
                                 </button>
                               

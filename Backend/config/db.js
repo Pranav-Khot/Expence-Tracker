@@ -1,6 +1,22 @@
 import mongoose from "mongoose";
 
 export const connectDB = async () =>{
-    await mongoose.connect("mongodb+srv://ashitoshmengane7_db_user:0kmabhCPfxiv34Au@cluster0.61wz0nr.mongodb.net/Expense")
-    .then(()=> console.log('DB CONNECTED'))
+    const mongoUri = process.env.MONGODB_URI;
+
+    if (!mongoUri || mongoUri === "your_mongodb_connection_string") {
+        throw new Error("MONGODB_URI is missing. Update Backend/.env before starting the server.");
+    }
+
+    try {
+        await mongoose.connect(mongoUri);
+        console.log('DB CONNECTED');
+    } catch (error) {
+        if (error?.codeName === 'AtlasError' || error?.code === 8000) {
+            throw new Error(
+                "MongoDB authentication failed. Check the username/password inside MONGODB_URI in Backend/.env.",
+            );
+        }
+
+        throw error;
+    }
 }

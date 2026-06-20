@@ -29,8 +29,7 @@ import AddTransactionModal from "../components/Add";
 import { getTimeFrameRange, generateChartPoints } from "../components/Helpers";
 import { CATEGORY_ICONS } from "../assets/color";
 import { expensePageStyles as styles } from "../assets/dummyStyles";
-
-const API_BASE = "http://localhost:4000/api";
+import { API_BASE } from "../config/api";
 
 /*
  * Helper: convert date (or datetime) to ISO by attaching client current time
@@ -403,8 +402,8 @@ const ExpensePage = () => {
           label="Total Expenses"
           value={`$${totalExpense.toLocaleString()}`}
           additionalContent={
-            <div className="mt-2 text-xs text-gray-500 flex items-center">
-              <Calendar className="w-3 h-3 mr-1" /> {timeFrameRange.label}
+            <div className={styles.summaryMeta}>
+              <Calendar className={styles.summaryMetaIcon} /> {timeFrameRange.label}
             </div>
           }
           borderColor={styles.borderOrange}
@@ -419,8 +418,8 @@ const ExpensePage = () => {
           label="Average Expense"
           value={`$${averageExpense.toLocaleString()}`}
           additionalContent={
-            <div className="mt-2 text-xs text-gray-500 flex items-center">
-              <Calendar className="w-3 h-3 mr-1" /> {filteredTransactions.length} transactions
+            <div className={styles.summaryMeta}>
+              <Calendar className={styles.summaryMetaIcon} /> {filteredTransactions.length} transactions
             </div>
           }
           borderColor={styles.borderAmber}
@@ -435,8 +434,8 @@ const ExpensePage = () => {
           label="Transactions"
           value={filteredTransactions.length}
           additionalContent={
-            <div className="mt-2 text-xs text-gray-500 flex items-center">
-              <Calendar className="w-3 h-3 mr-1" /> {filter === "all" ? "All records" : "Filtered records"}
+            <div className={styles.summaryMeta}>
+              <Calendar className={styles.summaryMetaIcon} /> {filter === "all" ? "All records" : "Filtered records"}
             </div>
           }
           borderColor={styles.borderYellow}
@@ -446,9 +445,9 @@ const ExpensePage = () => {
       <div className={styles.chartContainer}>
         <div className={styles.chartHeader}>
           <h3 className={styles.chartTitle}>
-            <BarChart2 className="w-6 h-6 text-orange-500" />
+            <BarChart2 className={styles.chartTitleIcon} />
             {timeFrame === "daily" ? "Hourly" : timeFrame === "yearly" ? "Monthly" : "Daily"} Expense Trends
-            <span className="text-sm text-gray-500 font-normal"> ({timeFrameRange.label})</span>
+            <span className={styles.sectionSuffix}> ({timeFrameRange.label})</span>
           </h3>
 
           <button
@@ -509,13 +508,13 @@ const ExpensePage = () => {
       <div className={styles.transactionsContainer}>
         <div className={styles.transactionsHeader}>
           <h3 className={styles.transactionsTitle}>
-            <DollarSign className="w-6 h-6 -mx-1.5 lg:-mx-2 md-mx-0 text-orange-500" />
+            <DollarSign className={`${styles.titleIcon} -mx-1.5 lg:-mx-2 md:mx-0`} />
             Expense Transactions
-            <span className="text-sm text-gray-500 font-normal"> ({timeFrameRange.label})</span>
+            <span className={styles.sectionSuffix}> ({timeFrameRange.label})</span>
           </h3>
 
-          <div className="flex flex-col sm:flex-row gap-2 md:gap-3 w-full sm:w-auto">
-            <div className="relative w-full sm:w-auto">
+          <div className={styles.filterContainer}>
+            <div className={styles.filterWrapper}>
               <select
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}

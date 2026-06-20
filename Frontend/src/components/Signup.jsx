@@ -4,9 +4,10 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Mail, User, Lock, EyeOff, Eye } from 'lucide-react';
+import { API_URL } from '../config/api';
 
 
-const Signup = ({ API_URL = "http://localhost:4000", onSignup }) => {
+const Signup = ({ API_URL: apiUrlProp = API_URL, onSignup }) => {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -20,7 +21,7 @@ const Signup = ({ API_URL = "http://localhost:4000", onSignup }) => {
 
     const fetchProfile = async (token) => {
         if (!token) return null;
-        const res = await axios.get(`${API_URL}/api/user/me`, {
+        const res = await axios.get(`${apiUrlProp}/api/user/me`, {
             headers: { Authorization: `Bearer ${token}` }
         });
 
@@ -72,7 +73,7 @@ const Signup = ({ API_URL = "http://localhost:4000", onSignup }) => {
         setIsLoading(true);
         try {
             const res = await axios.post(
-                `${API_URL}/api/user/register`,
+                `${apiUrlProp}/api/user/register`,
                 { name, email, password },
                 { headers: { "Content-Type": "application/json" } },
             )

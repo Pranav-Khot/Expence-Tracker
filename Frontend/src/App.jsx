@@ -2,15 +2,14 @@
 import { Routes, Route, useNavigate, Navigate, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
-import { Children, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Login from './components/Login';
 import Signup from './components/Signup';
 import axios from 'axios';
 import Income from './pages/Income';
 import Expense from './pages/Expense';
 import Profile from './pages/Profile';
-
-const API_URL = "http://localhost:4000"
+import { API_URL } from './config/api';
 // to get transaction from localStorage
 const getTransactionsFromStorage = () => {
   const saved = localStorage.getItem("transactions");

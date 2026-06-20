@@ -5,6 +5,7 @@ import {
   RadialBar,
   PolarAngleAxis
 } from "recharts";
+import { gaugeCardStyles } from "../assets/dummyStyles";
 
 const GaugeCard = ({
   gauge = {},
@@ -27,11 +28,11 @@ const GaugeCard = ({
   const percentColor = isNegative ? 'text-red-500' : 'text-gray-500';
 
   return (
-    <div className="bg-white rounded-xl p-5 -mx-3 lg:-mx-0 md:-mx-5 shadow-sm flex flex-col items-center border border-gray-100">
-      <h3 className={`text-lg font-semibold mb-4 ${textColor}`}>
+    <div className={`${gaugeCardStyles.card} -mx-3 md:-mx-5 lg:mx-0 flex flex-col items-center`}>
+      <h3 className={`${gaugeCardStyles.gaugeTitle} ${textColor}`}>
         {name}
       </h3>
-      <div className="w-full min-w-0 h-56 min-h-[224px]">
+      <div className={`${gaugeCardStyles.gaugeWrapper} w-full min-w-0 h-56 min-h-[224px]`}>
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           <RadialBarChart
             data={[{...gauge, value: chartValue}]}
@@ -92,7 +93,7 @@ const GaugeCard = ({
             Negative savings
           </p>
         )}
-        <p className="text-sm text-gray-500">
+        <p className={gaugeCardStyles.gaugeSubtitle}>
           {timeFrameLabel} data
         </p>
       </div>

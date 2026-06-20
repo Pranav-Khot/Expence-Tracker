@@ -9,7 +9,7 @@ import dashboardRouter from './routes/dashboardRoute.js';
 
 
 const app = express()
-const port = 4000;
+const port = process.env.PORT || 4000;
 
 // middlewares 
 app.use(cors())
@@ -18,13 +18,6 @@ app.use(express.urlencoded({extended:true}))
 
 
 
-
-
-
-
-// DB
-
-connectDB();
 
 
 
@@ -43,7 +36,16 @@ app.get('/',(req,res)=>{
     res.send('API WORKING')
 })
 
+const startServer = async () => {
+    try {
+        await connectDB();
+        app.listen(port, ()=>{
+            console.log(`Server started on http://localhost:${port}`)
+        })
+    } catch (error) {
+        console.error("Failed to start server:", error.message);
+        process.exit(1);
+    }
+};
 
-app.listen(port, ()=>{
-    console.log(`Server started on http://localhost:${port}`)
-})
+startServer();

@@ -31,8 +31,7 @@ import FinancialCard from "../components/FinancialCard";
 import { getTimeFrameRange, generateChartPoints } from "../components/Helpers";
 import { INCOME_COLORS, CATEGORY_ICONS_Inc } from "../assets/color";
 import { incomeStyles as styles } from "../assets/dummyStyles";
-
-const API_BASE = "http://localhost:4000/api";
+import { API_BASE } from "../config/api";
 
 function toIsoWithClientTime(dateValue) {
   if (!dateValue) {
@@ -57,14 +56,14 @@ const IncomeChart = ({ chartData, timeFrame, timeFrameRange }) => (
   <div className={styles.chartContainer}>
     <div className={styles.chartHeaderContainer}>
       <h3 className={styles.chartTitle}>
-        <BarChart2 className="w-5 h-5 md:w-6 md:h-6 text-green-500" />
+        <BarChart2 className={styles.chartTitleIcon} />
         {timeFrame === "daily"
           ? "Hourly"
           : timeFrame === "yearly"
             ? "Monthly"
             : "Daily"}{" "}
         Income Trends
-        <span className="text-sm text-gray-500 font-normal">
+        <span className={styles.sectionSuffix}>
           {" "}
           ({timeFrameRange.label})
         </span>
@@ -142,7 +141,7 @@ const IncomeChart = ({ chartData, timeFrame, timeFrameRange }) => (
 
 const FilterSection = ({ filter, setFilter, handleExport }) => (
   <div className={styles.filterContainer}>
-    <div className="relative w-full sm:w-auto">
+    <div className={styles.filterWrapper}>
       <select
         value={filter}
         onChange={(e) => setFilter(e.target.value)}
@@ -502,7 +501,7 @@ const IncomePage = () => {
             className={styles.addButton}
             disabled={loading}
           >
-            <Plus size={18} className="md:size-5" />{" "}
+            <Plus size={18} className={styles.addButtonIcon} />{" "}
             {loading ? "Processing..." : "Add Income"}
           </button>
         </div>
@@ -529,8 +528,8 @@ const IncomePage = () => {
           label="Total Income"
           value={`$${Number(totalIncome || 0).toLocaleString()}`}
           additionalContent={
-            <div className="mt-2 text-xs text-gray-500 flex items-center">
-              <Calendar className="w-3 h-3 mr-1" /> {timeFrameRange.label}
+            <div className={styles.summaryMeta}>
+              <Calendar className={styles.summaryMetaIcon} /> {timeFrameRange.label}
             </div>
           }
         />
@@ -546,8 +545,8 @@ const IncomePage = () => {
           label="Average Income"
           value={`$${Number(averageIncome || 0).toLocaleString()}`}
           additionalContent={
-            <div className="mt-2 text-xs text-gray-500 flex items-center">
-              <Calendar className="w-3 h-3 mr-1" /> {transactionsCount}{" "}
+            <div className={styles.summaryMeta}>
+              <Calendar className={styles.summaryMetaIcon} /> {transactionsCount}{" "}
               transactions
             </div>
           }
@@ -564,8 +563,8 @@ const IncomePage = () => {
           label="Transactions"
           value={transactionsCount}
           additionalContent={
-            <div className="mt-2 text-xs text-gray-500 flex items-center">
-              <Calendar className="w-3 h-3 mr-1" />
+            <div className={styles.summaryMeta}>
+              <Calendar className={styles.summaryMetaIcon} />
               {filter === "all" ? "All records" : "Filtered records"}
             </div>
           }
@@ -581,9 +580,9 @@ const IncomePage = () => {
       <div className={styles.listContainer}>
         <div className={styles.header}>
           <h3 className={styles.sectionTitle}>
-            <DollarSign className="w-5 h-5 md:w-6 md:h-6 text-green-500" />
+            <DollarSign className={styles.sectionTitleIcon} />
             Income Transactions
-            <span className="text-sm text-gray-500 font-normal">
+            <span className={styles.sectionSuffix}>
               {" "}
               ({timeFrameRange.label})
             </span>
@@ -642,7 +641,7 @@ const IncomePage = () => {
                 onClick={() => setShowModal(true)}
                 className={styles.emptyStateButton}
               >
-                <Plus size={16} className="md:size-5" /> Add Income
+                <Plus size={16} className={styles.emptyStateActionIcon} /> Add Income
               </button>
             </div>
           )}

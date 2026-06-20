@@ -1,18 +1,30 @@
 import React from 'react'
+import { cn, financialCardStyles } from '../assets/dummyStyles'
 
 const FinancialCard = (
     { icon, label, value, additionalContent, borderColor = "", bgColor = "bg-white" }) => 
     (
-        <div className={`${bgColor} rounded-xl p-5 lg:-mx-2 lg:p-2 shadow-sm border bogr1 hover:shadow-md border-gray-100 transition-all ${borderColor}`}>
-
-        <div className='text-sm font-medium text-gray-600 flex items-center gap-2'>
-            {icon}
-            {label}
+        <div className={cn(financialCardStyles.card, bgColor, borderColor)}>
+        <div className={financialCardStyles.cardHeader}>
+            <div className="flex items-start gap-3">
+                {icon}
+                <div className={financialCardStyles.cardTitleGroup}>
+                    <p className={financialCardStyles.cardLabel}>
+                        {label}
+                    </p>
+                    <p className={financialCardStyles.cardValue}>
+                        {value}
+                    </p>
+                </div>
+            </div>
         </div>
-        <p className='text-2xl font-bold text-gray-800 mt-1'>
-            {value}
-        </p>
-        {additionalContent}
+        {additionalContent ? (
+            <div className={financialCardStyles.cardFooter}>
+                <div className={financialCardStyles.cardFooterText}>
+                    {additionalContent}
+                </div>
+            </div>
+        ) : null}
         </div>
     )
 

@@ -108,8 +108,7 @@ import img1 from '../assets/logo.png'
 import { ChevronDown, LogOut, User } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
-
-const BASE_URL = 'http://localhost:4000/api'
+import { API_BASE } from '../config/api'
 
 const Navbar = ({ user: propUser, onLogout }) => {
 
@@ -129,7 +128,7 @@ const Navbar = ({ user: propUser, onLogout }) => {
             try {
                 const token = localStorage.getItem("token")
                 if(!token) return;
-                const response = await axios.get(`${BASE_URL}/user/me`, {
+                const response = await axios.get(`${API_BASE}/user/me`, {
                     headers : {Authorization : `Bearer ${token}`},
                 })
 
@@ -195,7 +194,7 @@ const Navbar = ({ user: propUser, onLogout }) => {
                     <div className={navbarStyles.userContainer} ref={menuRef}>
                         <button onClick={toggleMenu} className={navbarStyles.userButton}>
 
-                            <div className='relative flex items-center gap-3'>
+                            <div className={navbarStyles.userRow}>
                                 <div className={navbarStyles.userAvatar}>
                                     {user?.name?.[0]?.toUpperCase() || "U"}
                                 </div>
@@ -210,7 +209,7 @@ const Navbar = ({ user: propUser, onLogout }) => {
                                 </div>
 
                                 <ChevronDown 
-                                    className={`${navbarStyles.ChevronIcon} ${menuOpen ? 'rotate-180' : ''}`} 
+                                    className={navbarStyles.chevronIcon(menuOpen)} 
                                 />
                             </div>
                         </button>
@@ -219,7 +218,7 @@ const Navbar = ({ user: propUser, onLogout }) => {
                         {menuOpen && (
                             <div className={navbarStyles.dropdownMenu}> 
                                 <div className={navbarStyles.dropdownHeader}>
-                                    <div className='flex items-center gap-3'>
+                                    <div className={navbarStyles.dropdownUserRow}>
                                         <div className={navbarStyles.dropdownAvatar}>
                                             {user?.name?.[0]?.toUpperCase() || 'U'}
                                         </div>
@@ -239,13 +238,13 @@ const Navbar = ({ user: propUser, onLogout }) => {
                                         onClick={handleProfileClick}
                                         className={navbarStyles.menuItem}
                                     >
-                                        <User className='w-4 h-4 mr-2' />
+                                        <User className={navbarStyles.menuIcon} />
                                         Profile
                                     </button>
                                     </div>
                                     <div className={navbarStyles.menuItemBorder}>
                                         <button onClick={handleLogout} className={navbarStyles.logoutButton}>
-                                            <LogOut className=' w-4 h-4'/>
+                                            <LogOut className={navbarStyles.logoutIcon}/>
                                             <span>Log Out</span>
                                         </button>
 

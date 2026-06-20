@@ -1,12 +1,14 @@
-import React, { Profiler, useState } from 'react'
+import React, { useState } from 'react'
 import { loginStyles } from '../assets/dummyStyles'
 import { User , Mail, Lock, EyeOff, Eye} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import ForgotPasswordModal from './ForgotPasswordModal';
 
 import { Link } from 'react-router-dom';
+import { API_BASE, API_URL } from '../config/api';
 
-const Login = ({onLogin, API_URL = "http://localhost:4000"}) => {
+const Login = ({onLogin, API_URL: apiUrlProp = API_URL}) => {
 
 
 const [email , setEmail] = useState("")
@@ -15,13 +17,14 @@ const [showPassword , setShowPassword] = useState(false)
 const [rememberMe , setRememberMe] = useState(false)
 const [ error , setError ] = useState()
 const [isLoading, setIsLoading ] = useState(false)
-const navigate = useNavigate
+const [showForgotPassword, setShowForgotPassword] = useState(false)
+const navigate = useNavigate()
 
 // to fecth the profile
 
 const fetchProfile = async (token) =>{
     if(!token) return null;
-    const res = await axios.get(`${API_URL}/api/user/me`,{
+    const res = await axios.get(`${apiUrlProp}/api/user/me`,{
         headers : { Authorization : `Bearer ${token}`}
     });
 
@@ -51,7 +54,7 @@ const handleSubmit = async (e) =>{
 
     try {
         const res = await axios.post(
-            `${API_URL}/api/user/login`,
+            `${apiUrlProp}/api/user/login`,
             {email, password},
             {headers : {"Content-Type" : "application/json"}}
         );
@@ -195,6 +198,16 @@ const handleSubmit = async (e) =>{
                 </div>
             </div>
 
+            <div className='mb-6 -mt-2 text-right'>
+                <button
+                  type="button"
+                  onClick={() => setShowForgotPassword(true)}
+                  className={loginStyles.forgotPasswordButton}
+                >
+                  Forgot Password?
+                </button>
+            </div>
+
             <div className={loginStyles.checkboxContainer}>
                    <input 
                     type="checkbox"
@@ -242,6 +255,19 @@ const handleSubmit = async (e) =>{
 
             </div>
         </div>
+
+        <ForgotPasswordModal
+          isOpen={showForgotPassword}
+          onClose={() => setShowForgotPassword(false)}
+          initialEmail={email}
+          apiBaseUrl={API_BASE}
+          sourceLabel="Login"
+          onResetSuccess={() => {
+            setShowForgotPassword(false);
+            setPassword("");
+            setError("");
+          }}
+        />
       
     </div>
   )

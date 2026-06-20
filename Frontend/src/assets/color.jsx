@@ -80,6 +80,7 @@ export const EXPENSE_CATEGORY_ICONS = {
 export const colorClasses = {
     income: {
       bg: "bg-teal-100",
+      hoverBg: "hover:bg-teal-100",
       text: "text-teal-600",
       border: "border-teal-200",
       ring: "ring-teal-500",
@@ -88,6 +89,7 @@ export const colorClasses = {
     },
     expense: {
       bg: "bg-orange-100",
+      hoverBg: "hover:bg-orange-100",
       text: "text-orange-600",
       border: "border-orange-200",
       ring: "ring-orange-500",

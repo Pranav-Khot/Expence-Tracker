@@ -11,8 +11,8 @@ import { Eye, EyeOff ,User , Lock, X} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import {toast, ToastContainer} from "react-toastify"
 import axios from 'axios';
-
-const BASE_URL  ="http://localhost:4000/api"
+import ForgotPasswordModal from '../components/ForgotPasswordModal';
+import { API_BASE } from '../config/api';
 
 Modal.setAppElement('#root');
 // Move PasswordInput component outside of ProfilePage to prevent recreation on every render
@@ -61,6 +61,7 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
   const [editMode, setEditMode] = useState(false);
   const [tempUser, setTempUser] = useState({ ...user });
   const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
   const [passwordData, setPasswordData] = useState({
     current: '',
     new: '',
@@ -87,7 +88,7 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
         setLoading(true);
         const config = {
             method,
-            url : `${BASE_URL}${endpoint}`,
+            url : `${API_BASE}${endpoint}`,
             headers : {Authorization : `Bearer ${token}`} ,
 
 
@@ -254,7 +255,7 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
       <div className={profileStyles.mainContainer}>
         <div className={profileStyles.header}>
             <div className={profileStyles.avatar}>
-                <User className=" w-12 h-12 text-white" />
+                <User className={profileStyles.avatarIcon} />
             </div>
             <h1 className={profileStyles.userName}>
                 {user.name || 'Loading...'}
@@ -269,7 +270,7 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
         <div className={profileStyles.content}>
             <div className={profileStyles.grid}>
                 <div className={profileStyles.card}>
-                    <div className=' flex justify-between items-center mb-6'>
+                    <div className={profileStyles.sectionHeader}>
                         <h2 className={profileStyles.cardTitle}>
                             <User className={profileStyles.icon}
                             />
@@ -284,7 +285,7 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
                         )}
                     </div>
                     {editMode ? (
-                        <div className=' space-y-4'>
+                        <div className={profileStyles.formStack}>
                             <div>
                                 <label htmlFor="" className={profileStyles.label}>Full Name</label>
                                 <input type="text" name="name" id=""  value={tempUser.name}
@@ -297,7 +298,7 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
                                 onChange={handleInputChange} className={profileStyles.input} disabled ={loading}/>
                             </div>
 
-                            <div className=' flex gap-3 pt-4'>
+                            <div className={profileStyles.actionsRow}>
                                 <button onClick={handleSaveProfile} className={profileStyles.buttonPrimary}
                                 disabled ={loading}>
                                     {loading? "Saving..." : " Save Changes"}
@@ -311,13 +312,13 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
                             </div>
                             </div>
                     ) : (
-                        <div className=' space-y-4'> 
+                        <div className={profileStyles.formStack}> 
                         <div>
                             <p className={profileStyles.label}>
                             Full Name
                             </p>
 
-                            <p className=' font-medium text-gray-800'>
+                            <p className={profileStyles.infoValue}>
                                 {user.name}
                             </p>
                         </div>
@@ -325,7 +326,7 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
                             <p className={profileStyles.label}>
                                 Email Address
                             </p>
-                            <p className=' font-medium text-gray-800'>
+                            <p className={profileStyles.infoValue}>
                                 {user.email}
                             </p>
                         </div>
@@ -339,7 +340,7 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
                         <Lock className={profileStyles.icon} />
                         Account Security
                     </h2>
-                    <div className=' space-4'>
+                    <div className={profileStyles.securityStack}>
                         <div className={profileStyles.securityItem}>
                             <div>
                                 <p className={profileStyles.securityText}> 
@@ -352,8 +353,15 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
                             </button>
                         </div>
                     </div>
-                    <button onClick={handleLogout} className={`${profileStyles.buttonPrimary}
-                    mt-6 w-full hover:opacity-90 transation-opacity`}
+                    <button
+                      type="button"
+                      onClick={() => setShowForgotPasswordModal(true)}
+                      className={profileStyles.forgotPasswordButton}
+                      disabled={loading}
+                    >
+                      Reset via OTP
+                    </button>
+                    <button onClick={handleLogout} className={`${profileStyles.buttonPrimary} ${profileStyles.logoutButton}`}
                     disabled={loading}>
                         {loading ? "Processing..." : "Logout"}
                     </button>
@@ -373,8 +381,8 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
         isOpen={showPasswordModal}
         onRequestClose={closePasswordModal}
         contentLabel="Change Password"
-        className="fixed inset-0 flex items-center justify-center p-4 outline-none"
-        overlayClassName="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
+        className={profileStyles.modalShell}
+        overlayClassName={profileStyles.modalOverlay}
         // Prevent unnecessary re-renders
         shouldCloseOnOverlayClick={!loading}
         shouldCloseOnEsc={!loading}
@@ -384,14 +392,14 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
             <h3 className={profileStyles.modalTitle}>Change Password</h3>
             <button 
               onClick={closePasswordModal}
-              className="text-gray-500 hover:text-gray-800 disabled:opacity-50"
+              className={profileStyles.modalCloseButton}
               disabled={loading}
             >
               <X className="w-6 h-6" />
             </button>
           </div>
           
-          <form onSubmit={handlePasswordSubmit} className="space-y-4 lg:-mx-20">
+          <form onSubmit={handlePasswordSubmit} className={profileStyles.modalForm}>
             <PasswordInput
               name="current"
               label="Current Password"
@@ -425,7 +433,7 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
               disabled={loading}
             />
             
-            <div className="flex gap-3 pt-4">
+            <div className={profileStyles.modalActions}>
               <button
                 type="submit"
                 className={profileStyles.buttonPrimary}
@@ -445,6 +453,18 @@ const Profile = ({ onUpdateProfile, onLogout }) => {
           </form>
         </div>
       </Modal>
+
+        <ForgotPasswordModal
+        isOpen={showForgotPasswordModal}
+        onClose={() => setShowForgotPasswordModal(false)}
+        initialEmail={user.email}
+        apiBaseUrl={API_BASE}
+        sourceLabel="Profile"
+        onResetSuccess={() => {
+          setShowForgotPasswordModal(false);
+          toast.success("Password reset completed.");
+        }}
+      />
    
 
       

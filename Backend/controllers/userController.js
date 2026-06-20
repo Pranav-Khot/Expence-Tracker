@@ -3,8 +3,8 @@ import validator from 'validator'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 
-const JWT_SECRET = 'your_jwt_secret_here'
-const TOKEN_EXPIRES = '24h'
+const JWT_SECRET = process.env.JWT_SECRET || 'your_jwt_secret_here'
+const TOKEN_EXPIRES = process.env.TOKEN_EXPIRES || '24h'
 
 // const createToken =  (userId) =>{
 //     jwt.sign({id: userId},JWT_SECRET , { expiresIn : TOKEN_EXPIRES})

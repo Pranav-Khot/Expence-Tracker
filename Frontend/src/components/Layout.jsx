@@ -6,7 +6,7 @@ import { ArrowUp, ArrowDown, Car, CreditCard, DollarSign, Gift, Home, PiggyBank,
 import axios from 'axios'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
-const API_BASE = "http://localhost:4000/api"
+import { API_BASE } from '../config/api'
 
 const CATEGORY_ICONS = {
     Food: <Utensils className="w-4 h-4" />,
@@ -594,9 +594,9 @@ const Layout = ({ onLogout, user }) => {
                     <div className={`${styles.cards.base} flex-1 w-full`}>
                         <div className={styles.cards.header}>
                             <h3 className={styles.cards.title}>
-                                <TrendingUp className="w-6 h-6 text-teal-500" />
+                                <TrendingUp className={`${styles.cards.titleIcon} text-teal-500`} />
                                 Financial Overview
-                                <span className="text-sm text-gray-500 font-noraml">
+                                <span className={styles.header.subtitle}>
                                     {" "}({timeFrameLabel}){" "}
                                 </span>
                             </h3>
@@ -612,7 +612,7 @@ const Layout = ({ onLogout, user }) => {
                         <div className={`${styles.cards.base} h-full`}>
                             {/* <div className={styles.transactions.cardHeader}> */}
                             <div className={`${styles.transactions.cardHeader} items-center`}>
-                                <h3 className={`${styles.transactions.cardTitle} !flex !items-center !gap-2`}><Clock className="w-5 h-5 text-purple-500" /> Recent Transactions </h3>
+                                <h3 className={`${styles.transactions.cardTitle} !flex !items-center !gap-2`}><Clock className={styles.transactions.titleIcon} /> Recent Transactions </h3>
                                 {/* <h3 className={styles.transactions.cardTitle}> <div className="flex items-center gap-2">  <span>Recent Transactions</span> </div> </h3> */}
                                 {/* <h3 className={styles.transactions.cardTitle}> Recent Transactions </h3> */}
                                 <button
@@ -643,7 +643,7 @@ const Layout = ({ onLogout, user }) => {
                                     const { id, type, category, description, date, amount } = transaction;
                                     return (
                                         <div key={id} className={styles.transactions.transactionItem}>
-                                            <div className='flex items-center gap-1 md:gap-4 lg:gap-3'>
+                                            <div className={styles.transactions.itemLead}>
                                                 <div className={`p-2 rounded-lg
                                                     ${styles.colors.transaction.bg(type)}
                                                     `}>
@@ -658,7 +658,7 @@ const Layout = ({ onLogout, user }) => {
                                                     </p>
                                                     <p className={styles.transactions.meta}>
                                                         {new Date(date).toLocaleDateString()}
-                                                        <span className='ml-2 capitalize'>
+                                                        <span className={styles.transactions.metaCategory}>
                                                             {category}
                                                         </span>
                                                     </p>
@@ -673,7 +673,7 @@ const Layout = ({ onLogout, user }) => {
                                 })}
                                 {transactions.length === 0 ? (
                                     <div className={styles.transactions.emptyState}>
-                                        <div className={styles.transactions.emptyiconContainer}>
+                                        <div className={styles.transactions.emptyIconContainer}>
                                             {/* <Clock className={styles.transactions.emptyIcon} /> */}
 
                                         </div>
@@ -693,11 +693,11 @@ const Layout = ({ onLogout, user }) => {
                                         >
                                             {showAllTransactions ? (
                                                 <>
-                                                    <ChevronUp className=" w-5 h-5" />
+                                                    <ChevronUp className={styles.transactions.toggleIcon} />
                                                     Show Less
                                                 </>
                                             ) : (<>
-                                                <ChevronDown className=' w-5 h-5' />
+                                                <ChevronDown className={styles.transactions.toggleIcon} />
                                                 View All Transactions {transactions.length}
                                             </>)}
 
@@ -713,29 +713,31 @@ const Layout = ({ onLogout, user }) => {
                         {/* spending by category card */}
                         <div className={styles.cards.base}>
                             <h3 className={styles.categories.title}>
-                                <PieChart className={styles.categories.titleicon} />
+                                <PieChart className={styles.categories.titleIcon} />
                                 Spending by Category
 
                             </h3>
                             <div className={styles.categories.list}>
-                                {topCategories.map(([category, amount]) => {
+                                {topCategories.map(([category, amount]) => (
                                     <div key={category} className={styles.categories.categoryItem}>
-                                        <div className='flex items-center gap-3'>
+                                        <div className={styles.categories.rowLead}>
                                             <div className={styles.categories.categoryIconContainer}>
                                                 {CATEGORY_ICONS[category] || (
                                                     <DollarSign className={styles.categories.categoryIcon} />
                                                 )}
 
                                             </div>
-
-                                            <span className={styles.categories.categoryAmount}>
-                                                ${amount}
-
+                                            <span className={styles.categories.categoryName}>
+                                                {category}
                                             </span>
-
                                         </div>
+
+                                        <span className={styles.categories.categoryAmount}>
+                                            ${amount}
+
+                                        </span>
                                     </div>
-                                })}
+                                ))}
 
                             </div>
                             <div className={styles.categories.summaryContainer}>
